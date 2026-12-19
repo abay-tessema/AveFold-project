@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Abay Tessema, software engineering student and full-stack developer based in Kigali, Rwanda.">
+  <title>Abay Tessema | Developer Profile</title>
+
+  <style>
+    /* Light theme colors */
+    :root {
+      color-scheme: light;
+      --page: #eef3f1;
+      --surface: #ffffff;
+      --ink: #172d2a;
+      --muted: #536965;
+      --line: #d9e4e0;
+      --accent: #146958;
+      --soft: #e3f2eb;
+      --hero: #153c37;
+      --hero-ink: #f5fff9;
+      --hero-muted: #c3ddd3;
+      --shadow: 0 20px 60px #193d3020;
+    }
+
+    /* Dark theme colors */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111e1c;
+      --surface: #1b2c29;
+      --ink: #e6f2ec;
+      --muted: #afc5bc;
+      --line: #344b44;
+      --accent: #9be4c2;
+      --soft: #29483c;
+      --hero: #163b34;
+      --shadow: 0 20px 60px #0004;
+    }
+
+    /* Global styling */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", sans-serif;
+      line-height: 1.6;
+      transition: background-color .25s, color .25s;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #38a884;
+      outline-offset: 4px;
+    }
+
+    /* Main container */
+    .shell {
+      width: min(100% - 48px, 960px);
+      margin: 0 auto;
+      padding: 36px 0 48px;
+    }
+
+    /* Top toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--surface);
+      letter-spacing: 0;
+    }
+
+    /* Theme toggle */
+    .theme-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+
+    /* Icons */
+    svg {
+      display: block;
+    }
+
+    .icon {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Profile card */
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    /* Profile header */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      align-items: center;
+      gap: 24px;
+      padding: 44px 42px;
+      background: var(--hero);
+      color: var(--hero-ink);
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--hero-muted);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      line-height: 1.06;
+      letter-spacing: -.055em;
+    }
+
+    .role {
+      margin: 12px 0 20px;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--hero-muted);
+    }
+
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .portrait {
+      width: 100%;
+      max-width: 230px;
+      justify-self: center;
+    }
+
+    /* Card content */
+    .content {
+      padding: 34px 42px 38px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.16rem;
+      letter-spacing: -.025em;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .intro {
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    /* Education and experience */
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 25px 0;
+      margin: 24px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .detail-icon {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .detail strong {
+      display: block;
+      line-height: 1.4;
+      font-size: .98rem;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: 3px;
+    }
+
+    /* Technical skill tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding: 0;
+      margin: 12px 0 24px;
+      list-style: none;
+    }
+
+    .tags li {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .interests {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    /* Contact section */
+    .contact {
+      margin-top: 26px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .email {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+      font-size: .94rem;
+    }
+
+    .copy-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--surface);
+      font-weight: 700;
+      transition: opacity .2s, transform .2s;
+    }
+
+    .copy-button:hover {
+      opacity: .88;
+      transform: translateY(-1px);
+    }
+
+    .status {
+      min-height: 1.5em;
+      margin-top: 8px;
+      color: var(--accent);
+      font-size: .88rem;
+    }
+
+    /* Smooth theme transitions */
+    .card,
+    .theme-button,
+    .detail-icon,
+    .tags li,
+    .copy-button {
+      transition: background-color .25s,
+                  color .25s,
+                  border-color .25s,
+                  opacity .2s,
+                  transform .2s;
+    }
+
+    /* Tablet and smaller screens */
+    @media (max-width: 680px) {
+      .shell {
+        width: min(100% - 28px, 960px);
+        padding: 22px 0 28px;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr) 130px;
+        padding: 30px 24px;
+        gap: 14px;
+      }
+
+      .content {
+        padding: 26px 24px;
+      }
+
+      .details {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* Mobile phones */
+    @media (max-width: 440px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait {
+        grid-row: 1;
+        width: 100px;
+        justify-self: start;
+      }
+
+      .wordmark {
+        font-size: .7rem;
+        letter-spacing: .07em;
+      }
+
+      .theme-button {
+        padding: 7px 10px;
+      }
+
+      .contact {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    /* Respect reduced-motion accessibility preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="shell">
+
+    <!-- Top toolbar -->
+    <header class="toolbar">
+      <div class="wordmark">
+        <span class="mark" aria-hidden="true">AT</span>
+        Developer profile
+      </div>
+
+      <button
+        class="theme-button"
+        id="theme-toggle"
+        type="button"
+        aria-pressed="false"
+      >
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/>
+        </svg>
+        <span>Dark mode</span>
+      </button>
+    </header>
+
+    <!-- Main profile card -->
+    <article class="card" aria-labelledby="profile-name">
+
+      <!-- Profile header -->
+      <section class="hero" aria-label="Profile overview">
+        <div class="hero-content">
+          <p class="eyebrow">Personal portfolio</p>
+
+          <h1 id="profile-name">Abay Tessema</h1>
+
+          <p class="role">
+            Software Engineering Student | Full-Stack Developer
+          </p>
+
+          <p class="location">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+            Kigali, Rwanda
+          </p>
+        </div>
+
+        <!-- Custom SVG monogram -->
+        <svg
+          class="portrait"
+          viewBox="0 0 220 220"
+          role="img"
+          aria-label="Abstract monogram of Abay Tessema"
+        >
+          <defs>
+            <linearGradient
+              id="monogram-bg"
+              x1="0"
+              y1="0"
+              x2="1"
+              y2="1"
+            >
+              <stop stop-color="#a8e6be"/>
+              <stop offset="1" stop-color="#4da98f"/>
+            </linearGradient>
+          </defs>
+
+          <circle
+            cx="110"
+            cy="110"
+            r="104"
+            fill="none"
+            stroke="#85bca8"
+            stroke-opacity=".5"
+          />
+
+          <circle
+            cx="110"
+            cy="110"
+            r="92"
+            fill="none"
+            stroke="#85bca8"
+            stroke-opacity=".7"
+            stroke-dasharray="3 6"
+          />
+
+          <circle
+            cx="110"
+            cy="110"
+            r="79"
+            fill="url(#monogram-bg)"
+          />
+
+          <text
+            x="110"
+            y="126"
+            text-anchor="middle"
+            fill="#153c37"
+            font-family="system-ui, sans-serif"
+            font-size="53"
+            font-weight="750"
+            letter-spacing="-4"
+          >AT</text>
+
+          <circle
+            cx="184"
+            cy="37"
+            r="5"
+            fill="#b8edcc"
+          />
+
+          <circle
+            cx="30"
+            cy="176"
+            r="3"
+            fill="#b8edcc"
+          />
+        </svg>
+      </section>
+
+      <!-- Profile information -->
+      <div class="content">
+
+        <!-- Introduction -->
+        <section aria-labelledby="intro-heading">
+          <h2 id="intro-heading">About me</h2>
+
+          <p class="intro">
+            I enjoy building practical software and exploring how
+            applied AI can solve real-world problems. I’m developing
+            my full-stack skills while learning more about machine
+            learning and data engineering.
+          </p>
+        </section>
+
+        <!-- Education and experience -->
+        <div class="details">
+
+          <section
+            class="detail"
+            aria-labelledby="education-heading"
+          >
+            <span class="detail-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6M22 9v7"/>
+              </svg>
+            </span>
+
+            <div>
+              <p class="label" id="education-heading">
+                Education
+              </p>
+              <strong>BSc Software Engineering</strong>
+              <p class="sub">
+                African Leadership University (ALU)
+              </p>
+            </div>
+          </section>
+
+          <section
+            class="detail"
+            aria-labelledby="experience-heading"
+          >
+            <span class="detail-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <rect
+                  x="3"
+                  y="7"
+                  width="18"
+                  height="14"
+                  rx="2"
+                />
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>
+              </svg>
+            </span>
+
+            <div>
+              <p class="label" id="experience-heading">
+                Experience
+              </p>
+              <strong>Software Engineering Intern</strong>
+              <p class="sub">Nexventures Ltd.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Technical skills -->
+        <section aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical skills</h2>
+
+          <ul class="tags">
+            <li>Python</li>
+            <li>TypeScript / JavaScript</li>
+            <li>React</li>
+          </ul>
+        </section>
+
+        <!-- Professional interests -->
+        <section aria-labelledby="interests-heading">
+          <h2 id="interests-heading">
+            Professional interests
+          </h2>
+
+          <p class="interests">
+            Applied AI · Machine Learning · Data Engineering ·
+            Full-Stack Development
+          </p>
+        </section>
+
+        <!-- Contact -->
+        <footer class="contact">
+          <div>
+            <p class="label">Get in touch</p>
+
+            <a
+              class="email"
+              id="email-link"
+              href="mailto:abaytessema157@gmail.com"
+            >abaytessema157@gmail.com</a>
+          </div>
+
+          <button
+            class="copy-button"
+            id="copy-email"
+            type="button"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <rect
+                x="8"
+                y="8"
+                width="12"
+                height="13"
+                rx="2"
+              />
+              <path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/>
+            </svg>
+            Copy email
+          </button>
+        </footer>
+
+        <!-- Clipboard confirmation -->
+        <p
+          class="status"
+          id="copy-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </div>
+    </article>
+  </main>
+
+  <script>
+    // Get page elements
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const copyButton = document.getElementById('copy-email');
+    const status = document.getElementById('copy-status');
+
+    const email = document
+      .getElementById('email-link')
+      .textContent.trim();
+
+    // Apply and save the selected theme
+    function setTheme(theme) {
+      const isDark = theme === 'dark';
+
+      root.dataset.theme = isDark ? 'dark' : 'light';
+
+      themeToggle.setAttribute(
+        'aria-pressed',
+        String(isDark)
+      );
+
+      // Storage may be unavailable in restricted browsers.
+      try {
+        localStorage.setItem(
+          'profile-theme',
+          root.dataset.theme
+        );
+      } catch (_) {}
+    }
+
+    // Load saved theme or use the system preference
+    let initialTheme;
+
+    try {
+      initialTheme = localStorage.getItem('profile-theme');
+    } catch (_) {}
+
+    if (
+      initialTheme !== 'light' &&
+      initialTheme !== 'dark'
+    ) {
+      initialTheme = window.matchMedia(
+        '(prefers-color-scheme: dark)'
+      ).matches ? 'dark' : 'light';
+    }
+
+    setTheme(initialTheme);
+
+    // Toggle between light and dark mode
+    themeToggle.addEventListener('click', () => {
+      const nextTheme =
+        root.dataset.theme === 'dark'
+          ? 'light'
+          : 'dark';
+
+      setTheme(nextTheme);
+    });
+
+    // Clipboard fallback for locally opened files
+    function copyWithSelection(text) {
+      const field = document.createElement('textarea');
+
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+
+      document.body.appendChild(field);
+
+      const previousFocus = document.activeElement;
+
+      field.select();
+
+      try {
+        return document.execCommand('copy');
+      } finally {
+        field.remove();
+
+        if (previousFocus instanceof HTMLElement) {
+          previousFocus.focus();
+        }
+      }
+    }
+
+    let statusTimer;
+
+    // Copy email to clipboard
+    copyButton.addEventListener('click', async () => {
+      clearTimeout(statusTimer);
+
+      let copied = false;
+
+      try {
+        if (
+          navigator.clipboard &&
+          window.isSecureContext
+        ) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch (_) {}
+
+      // Try the fallback if the Clipboard API is unavailable
+      if (!copied) {
+        try {
+          copied = copyWithSelection(email);
+        } catch (_) {}
+      }
+
+      // Display confirmation or failure message
+      status.textContent = copied
+        ? 'Email copied to clipboard.'
+        : 'Could not copy automatically. Select the email address to copy it.';
+
+      // Hide the success message after 3.5 seconds
+      if (copied) {
+        statusTimer = setTimeout(() => {
+          status.textContent = '';
+        }, 3500);
+      }
+    });
+  </script>
+</body>
+</html>
